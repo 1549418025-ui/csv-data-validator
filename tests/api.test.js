@@ -56,7 +56,8 @@ test('主要接口：上传、统计筛选数据、下载、失败不落库、�
   await request(app)
     .post('/api/uploads')
     .attach('file', Buffer.alloc(0), 'empty.csv')
-    .expect(400);
+    .expect(422)
+    .expect((res) => assert.match(res.body.message, /文件为空/));
   await request(app)
     .post('/api/uploads')
     .attach('file', Buffer.from('name,email\n张三,a@b.com\n'), 'missing.csv')

@@ -57,12 +57,8 @@ export function createApp({ databasePath = './data/csv-validator.db', distDir = 
         return res.status(400).json({ message: '文件上传失败：请一次只上传一个 CSV 文件。' });
       }
 
-      if (!req.file || !req.file.buffer.length) {
-        return res.status(400).json({
-          message: req.file
-            ? '文件为空，请选择包含内容的 CSV 文件。'
-            : '请先选择要上传的 CSV 文件。',
-        });
+      if (!req.file) {
+        return res.status(400).json({ message: '请先选择要上传的 CSV 文件。' });
       }
 
       const filename = decodeOriginalFilename(req.file.originalname || 'upload.csv');

@@ -5,7 +5,7 @@
   "description": "CSV 数据校验台：后端校验、SQLite 历史持久化、筛选与结果下载",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "dev": "concurrently -k -n server,web \"node --watch server/index.js\" \"vite\"",
