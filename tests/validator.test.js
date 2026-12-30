@@ -155,3 +155,33 @@ test('非 UTF-8 编码被明确拒绝', () => {
   const gbkLike = Buffer.from([0xc3, 0x28, 0xa0, 0xa1]);
   expectCsvError(gbkLike, /UTF-8/, 'INVALID_ENCODING');
 });
+
+test('补充夹具 edge-cases.csv：统计与编号精确可复现', () => {
+  const result = validateCsvBuffer(
+    readFileSync(new URL('./fixtures/edge-cases.csv', import.meta.url)),
+  );
+  assert.equal(result.totalCount, 8);
+  assert.equal(result.validCount, 3);
+  assert.equal(result.invalidCount, 5);
+  assert.deepEqual(
+    result.records.filter((r) => r.valid).map((r) => r.recordNumber),
+    [5, 7, 8],
+  );
+  assert.equal(result.records[4].email, 'DUP@Example.com');
+  assert.deepEqual(result.records[5].errors, ['邮箱与第 5 条记录重复']);
+  assert.equal(result.records[6].name, '钱七,实习');
+  assert.equal(result.records[6].department, '研发,一组');
+});
+
+test('补充异常夹具 missing-department.csv 与 malformed-quotes.csv 返回明确中文原因', () => {
+  expectCsvError(
+    readFileSync(new URL('./fixtures/missing-department.csv', import.meta.url)),
+    /缺少必需列：department/,
+    'MISSING_COLUMNS',
+  );
+  expectCsvError(
+    readFileSync(new URL('./fixtures/malformed-quotes.csv', import.meta.url)),
+    /未闭合的引号/,
+    'CSV_PARSE_ERROR',
+  );
+});
