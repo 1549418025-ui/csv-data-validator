@@ -1,5 +1,7 @@
 # CSV 数据校验台
 
+公开仓库：https://github.com/1549418025-ui/csv-data-validator
+
 面向本地单用户场景的 CSV 人员名单校验 Web 应用：前端通过真实 HTTP 接口上传文件，后端按规则解析、校验并持久化到 **SQLite**，支持统计筛选、下载 `valid.csv` / `invalid.csv`、查看倒序历史与历史详情，并在刷新页面、停止及重启服务后继续使用。
 
 ## 1. 环境版本
