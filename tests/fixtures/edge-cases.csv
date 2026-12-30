@@ -1,0 +1,9 @@
+department,email,name
+
+   ,   ,   
+ ,missing-name@example.com, 
+张三,,研发
+李四,not-an-email,财务
+王五, DUP@Example.com ,运营
+赵六,dup@example.com,市场
+"钱七,实习",qianqi@example.com,"研发,一组"
